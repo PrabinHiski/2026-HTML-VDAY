@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Scratch Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose: #FF6B9D;
+            --deep-rose: #C73866;
+            --blush: #FFE5EC;
+            --gold: #D4AF37;
+            --cream: #FFF5F7;
+            --charcoal: #2D2D2D;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE5EC 50%, #FFD6E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            animation: float 12s infinite ease-in-out;
+            opacity: 0.15;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 32px;
+            background: var(--rose);
+            border-radius: 50px 50px 0 0;
+        }
+
+        .heart::before {
+            left: 0;
+            transform: rotate(-45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .heart::after {
+            left: 10px;
+            transform: rotate(45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart:nth-child(1) {
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+            transform: scale(0.8);
+        }
+
+        .heart:nth-child(2) {
+            top: 65%;
+            left: 85%;
+            animation-delay: 3s;
+            transform: scale(1.2);
+        }
+
+        .heart:nth-child(3) {
+            top: 85%;
+            left: 15%;
+            animation-delay: 6s;
+            transform: scale(0.9);
+        }
+
+        .heart:nth-child(4) {
+            top: 25%;
+            left: 75%;
+            animation-delay: 2s;
+            transform: scale(1.1);
+        }
+
+        .heart:nth-child(5) {
+            top: 45%;
+            left: 45%;
+            animation-delay: 5s;
+            transform: scale(0.7);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(25px, -25px) scale(1.1);
+            }
+            50% {
+                transform: translate(-15px, -40px) scale(0.9);
+            }
+            75% {
+                transform: translate(30px, -15px) scale(1.05);
+            }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--deep-rose);
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.3);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--charcoal);
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            font-weight: 400;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .card-wrapper {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .scratch-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/10;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(199, 56, 102, 0.25),
+                        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            cursor: crosshair;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+            background: white;
+        }
+
+        .scratch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(199, 56, 102, 0.3),
+                        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        }
+
+        .hidden-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFB3C6 50%, #FF8FAB 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            overflow: hidden;
+        }
+
+        .hidden-content::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255,255,255,0.4) 0%, transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(212,175,55,0.2) 0%, transparent 50%);
+            animation: shimmer 8s ease infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate(-30px, -30px) rotate(5deg);
+            }
+        }
+
+        .reveal-text {
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3.8rem);
+            font-weight: 700;
+            color: var(--deep-rose);
+            text-align: center;
+            line-height: 1.4;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+            z-index: 1;
+            margin-bottom: 15px;
+        }
+
+        .reveal-subtitle {
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--charcoal);
+            text-align: center;
+            z-index: 1;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .scratch-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 25%, #A8A8A8 50%, #D0D0D0 75%, #B8B8B8 100%);
+            cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FF6B9D' fill-opacity='0.3' stroke='%23FF6B9D' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='transparent'/%3E%3C/svg%3E") 16 16, crosshair;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scratch-instruction {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            color: var(--charcoal);
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            touch-action: none;
+        }
+
+        .instructions {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .instruction-text {
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            color: var(--charcoal);
+            font-weight: 500;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            margin-top: 25px;
+            width: 100%;
+            max-width: 400px;
+            height: 6px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 8px rgba(199, 56, 102, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rose), var(--deep-rose));
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .reset-button {
+            margin-top: 25px;
+            padding: 14px 38px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(199, 56, 102, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .reset-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(199, 56, 102, 0.4);
+        }
+
+        .reset-button:active {
+            transform: translateY(0);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            animation: fall 4s linear;
+            z-index: 100;
+        }
+
+        .confetti::before,
+        .confetti::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 19px;
+            border-radius: 50px 50px 0 0;
+        }
+
+        .confetti::before {
+            left: 0;
+            transform: rotate(-45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .confetti::after {
+            left: 6px;
+            transform: rotate(45deg);
+            transform-origin: 0 100%;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .scratch-card {
+                border-radius: 20px;
+            }
+
+            .hidden-content {
+                padding: 30px 20px;
+            }
+
+            .instructions {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+
+    <div class="container">
+        <h1>Valentine's Day</h1>
+        <p class="subtitle">Scratch to reveal your special message</p>
+
+        <div class="card-wrapper">
+            <div class="scratch-card" id="scratchCard">
+                <div class="hidden-content">
+                    <!-- <div class="reveal-text">
+                        You Are Loved
+                    </div> -->
+                    <div class="reveal-subtitle">
+                        Miles apart.<br>
+Hearts aligned.<br>
+Forever connected.<br>
+Happy Valentine’s Day, my love.
+                    </div>
+                </div>
+                <div class="scratch-layer" id="scratchLayer">
+                    <div class="scratch-instruction">Scratch Here</div>
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <span class="instruction-text">Drag to scratch and reveal your message</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <button class="reset-button" id="resetButton">Reset Card</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        const scratchLayer = document.getElementById('scratchLayer');
+        const progressFill = document.getElementById('progressFill');
+        const resetButton = document.getElementById('resetButton');
+        
+        let isScratching = false;
+        let totalPixels = 0;
+        let lastX = null;
+        let lastY = null;
+        let hasRevealed = false;
+
+        function initCanvas() {
+            const rect = scratchLayer.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            
+            // Create silver metallic scratch layer
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#C0C0C0');
+            gradient.addColorStop(0.25, '#E8E8E8');
+            gradient.addColorStop(0.5, '#A8A8A8');
+            gradient.addColorStop(0.75, '#D0D0D0');
+            gradient.addColorStop(1, '#B8B8B8');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add subtle texture
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            for (let i = 0; i < 100; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const size = Math.random() * 2 + 0.5;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            totalPixels = canvas.width * canvas.height;
+            lastX = null;
+            lastY = null;
+            hasRevealed = false;
+        }
+
+        function scratch(x, y) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const posX = (x - rect.left) * scaleX;
+            const posY = (y - rect.top) * scaleY;
+            
+            ctx.globalCompositeOperation = 'destination-out';
+            
+            // Smaller brush size for longer scratch time
+            ctx.beginPath();
+            ctx.arc(posX, posY, 25, 0, Math.PI * 2); // Reduced from 35 to 25
+            ctx.fill();
+            
+            // If we have a last position, draw a line between for smooth scratching
+            if (lastX !== null && lastY !== null) {
+                ctx.lineWidth = 50; // Reduced from 70 to 50
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(posX, posY);
+                ctx.stroke();
+            }
+            
+            lastX = posX;
+            lastY = posY;
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            let transparentPixels = 0;
+            
+            for (let i = 3; i < imageData.data.length; i += 4) {
+                if (imageData.data[i] < 128) { // Consider semi-transparent as scratched
+                    transparentPixels++;
+                }
+            }
+            
+            const percentage = (transparentPixels / totalPixels) * 100;
+            progressFill.style.width = percentage + '%';
+            
+            // Increased threshold to 65% to require more scratching
+            if (percentage > 90 && !hasRevealed) {
+                hasRevealed = true;
+                celebrate();
+                setTimeout(() => {
+                    canvas.style.display = 'none';
+                    scratchLayer.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function celebrate() {
+            // Create heart-shaped confetti
+            const colors = ['#FF6B9D', '#C73866', '#FFB3C6', '#D4AF37'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.setProperty('--heart-color', color);
+                    
+                    // Apply color to pseudo elements
+                    const style = document.createElement('style');
+                    const uniqueClass = 'confetti-' + i + '-' + Date.now();
+                    confetti.classList.add(uniqueClass);
+                    style.textContent = `
+                        .${uniqueClass}::before,
+                        .${uniqueClass}::after {
+                            background: ${color};
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                        style.remove();
+                    }, 4000);
+                }, i * 80);
+            }
+        }
+
+        // Mouse events
+        canvas.addEventListener('mousedown', (e) => {
+            isScratching = true;
+            lastX = null;
+            lastY = null;
+            scratch(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isScratching) {
+                scratch(e.clientX, e.clientY);
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            isScratching = false;
+            lastX = null;
+            lastY = null;
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            isScratching = false;
+            lastX = null;
+            lastY = null;
+        });
+
+        // Touch events
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            isScratching = true;
+            lastX = null;
+            lastY = null;
+            const touch = e.touches[0];
+            scratch(touch.clientX, touch.clientY);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (isScratching) {
+                const touch = e.touches[0];
+                scratch(touch.clientX, touch.clientY);
+            }
+        });
+
+        canvas.addEventListener('touchend', () => {
+            isScratching = false;
+            lastX = null;
+            lastY = null;
+        });
+
+        // Reset functionality - completely reinitialize everything
+        resetButton.addEventListener('click', () => {
+            // Reset canvas
+            canvas.style.display = 'block';
+            scratchLayer.style.display = 'flex';
+            progressFill.style.width = '0%';
+            
+            // Clear any existing confetti
+            document.querySelectorAll('.confetti').forEach(el => el.remove());
+            
+            // Reinitialize canvas
+            initCanvas();
+        });
+
+        // Initialize on load and resize
+        initCanvas();
+        
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (!hasRevealed) {
+                    initCanvas();
+                }
+            }, 250);
+        });
+    </script>
+</body>
+</html>
